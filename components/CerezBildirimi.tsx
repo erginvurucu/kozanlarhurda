@@ -2,7 +2,6 @@
 
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
-import { olcumAcik } from "@/lib/olcum";
 import { rizayiOku, rizayiYaz, izleriSil, RIZA_OLAYI, type Riza } from "@/lib/cerez";
 
 /** Footer'daki "Çerez Tercihleri" bağlantısının tetiklediği olay. */
@@ -16,8 +15,9 @@ export const PANELI_AC = "kh-cerez-panelini-ac";
  * açık rıza). Karardan sonra şerit bir daha görünmez; kullanıcı dilediği an
  * footer'daki "Çerez Tercihleri" ile geri açıp kararını değiştirebilir.
  *
- * Ölçüm kapalıyken (reklam kimliği girilmemişken) site hiç çerez kullanmaz,
- * bu yüzden bildirim de gösterilmez — soracak bir şey yoktur.
+ * Reklam kimliği henüz girilmemişken onay verilse bile hiçbir script
+ * yüklenmez (bkz. Olcum.tsx); metin bu yüzden "kullanıyoruz" değil
+ * "kullanmak istiyoruz" diyor — her iki durumda da doğru.
  */
 export function CerezBildirimi() {
   const [riza, setRiza] = useState<Riza>("sorulmadi");
@@ -25,7 +25,6 @@ export function CerezBildirimi() {
   const [hazir, setHazir] = useState(false);
 
   useEffect(() => {
-    if (!olcumAcik) return;
     const mevcut = rizayiOku();
     setRiza(mevcut);
     setGorunur(mevcut === "sorulmadi");
@@ -47,7 +46,7 @@ export function CerezBildirimi() {
     setGorunur(false);
   }, []);
 
-  if (!olcumAcik || !hazir || !gorunur) return null;
+  if (!hazir || !gorunur) return null;
 
   const kararVerilmis = riza !== "sorulmadi";
 
@@ -62,14 +61,14 @@ export function CerezBildirimi() {
         <p className="etiket etiket-fistik">Çerez bilgilendirmesi</p>
 
         <h2 id="cerez-baslik" className="mt-2 text-lg font-bold leading-snug text-white">
-          {kararVerilmis ? "Çerez tercihlerinizi değiştirin" : "Bu sitede çerez kullanıyoruz"}
+          {kararVerilmis ? "Çerez tercihlerinizi değiştirin" : "Çerez tercihiniz"}
         </h2>
 
         <p className="mt-2 text-sm leading-relaxed text-kurum-300">
           Sitenin çalışması için gereken çerezler her zaman açıktır. Bunun
           dışında, reklamlarımızın işe yarayıp yaramadığını ölçmek için
-          Google Ads çerezlerini kullanmak istiyoruz. Bunlar yalnızca siz
-          onay verirseniz çalışır.{" "}
+          Google Ads çerezlerini kullanmak istiyoruz — bunlar ancak siz onay
+          verirseniz yerleştirilir.{" "}
           <Link href="/gizlilik#cerezler" className="text-fistik-400 underline underline-offset-2 hover:text-fistik-300">
             Ayrıntılı bilgi
           </Link>
@@ -107,12 +106,6 @@ export function CerezBildirimi() {
 
 /** Footer'a konan bağlantı — bildirimi her zaman geri açar. */
 export function CerezTercihleriBaglantisi({ className = "" }: { className?: string }) {
-  const [gosterilsin, setGosterilsin] = useState(false);
-
-  /* Ölçüm kapalıyken çerez yok, dolayısıyla düzenlenecek tercih de yok. */
-  useEffect(() => setGosterilsin(olcumAcik), []);
-  if (!gosterilsin) return null;
-
   return (
     <button
       type="button"

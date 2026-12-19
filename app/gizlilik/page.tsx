@@ -51,8 +51,9 @@ export default function GizlilikSayfasi() {
           toplamazlar. Bunlar için onay gerekmez.
         </p>
         <p>
-          <strong>Reklam çerezleri.</strong> Google Ads üzerinden verdiğimiz
-          reklamların işe yarayıp yaramadığını ölçmek için kullanılır: reklama
+          <strong>Reklam çerezleri.</strong> Google Ads üzerinden reklam
+          verdiğimizde, reklamların işe yarayıp yaramadığını ölçmek için
+          kullanılır: reklama
           tıklayıp bize ulaşan ziyaretçi sayısını görürüz. Bu çerezler{" "}
           <strong>yalnızca siz açıkça onay verirseniz</strong> yerleştirilir.
           Onay vermezseniz hiçbir Google kaynağı sayfaya yüklenmez.
