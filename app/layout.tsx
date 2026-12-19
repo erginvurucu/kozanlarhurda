@@ -3,6 +3,7 @@ import "./globals.css";
 import { site } from "@/lib/site";
 import { organizationSchema, jsonLd } from "@/lib/schema";
 import { Header, Footer } from "@/components/Chrome";
+import { Olcum } from "@/components/Olcum";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -60,6 +61,7 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={jsonLd(organizationSchema())}
         />
+        <Olcum />
       </body>
     </html>
   );

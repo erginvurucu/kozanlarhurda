@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { donusumBildir } from "@/lib/olcum";
 import { ilceler } from "@/data/ilceler";
 import { OnayIkon } from "./Cta";
 
@@ -52,6 +53,8 @@ export function LeadForm({
         throw new Error(j.mesaj ?? "Gönderilemedi");
       }
       setDurum("tamam");
+      /* Form gönderimi bir dönüşümdür — Google Ads'e bildir. */
+      donusumBildir("form", varsayilanIlce);
       form.reset();
     } catch (err) {
       setDurum("hata");
