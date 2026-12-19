@@ -4,6 +4,7 @@ import { site } from "@/lib/site";
 import { organizationSchema, jsonLd } from "@/lib/schema";
 import { Header, Footer } from "@/components/Chrome";
 import { Olcum } from "@/components/Olcum";
+import { CerezBildirimi } from "@/components/CerezBildirimi";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -62,6 +63,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={jsonLd(organizationSchema())}
         />
         <Olcum />
+        <CerezBildirimi />
       </body>
     </html>
   );

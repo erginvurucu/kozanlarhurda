@@ -1,19 +1,36 @@
 "use client";
 
 import Script from "next/script";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { adsId, olcumAcik, donusumBildir } from "@/lib/olcum";
+import { rizayiOku, RIZA_OLAYI } from "@/lib/cerez";
 
 /**
  * Google Ads etiketi + tıklama dinleyicisi.
  *
- * Sayfalardaki Ara / WhatsApp butonlarında zaten `data-cta` ve `data-bolge`
- * nitelikleri var. Her butona ayrı ayrı dokunmak yerine tek bir yetkilendirilmiş
- * (delegated) dinleyici kullanıyoruz: yeni bir buton eklendiğinde otomatik ölçülür.
+ * Script YALNIZCA kullanıcı çerez onayı verdikten sonra yüklenir
+ * (KVKK: zorunlu olmayan çerezler için önceden açık rıza). Onay yoksa
+ * sayfada hiçbir Google kaynağı bulunmaz.
+ *
+ * Ara / WhatsApp butonlarında zaten `data-cta` ve `data-bolge` nitelikleri
+ * var; her butona ayrı kod yazmak yerine tek bir yetkilendirilmiş dinleyici
+ * kullanıyoruz, böylece yeni buton eklendiğinde otomatik ölçülür.
  */
 export function Olcum() {
+  const [onayli, setOnayli] = useState(false);
+
   useEffect(() => {
     if (!olcumAcik) return;
+
+    const tazele = () => setOnayli(rizayiOku() === "kabul");
+    tazele();
+
+    window.addEventListener(RIZA_OLAYI, tazele);
+    return () => window.removeEventListener(RIZA_OLAYI, tazele);
+  }, []);
+
+  useEffect(() => {
+    if (!onayli) return;
 
     function tiklama(e: MouseEvent) {
       const hedef = e.target as HTMLElement | null;
@@ -29,9 +46,9 @@ export function Olcum() {
 
     document.addEventListener("click", tiklama);
     return () => document.removeEventListener("click", tiklama);
-  }, []);
+  }, [onayli]);
 
-  if (!olcumAcik) return null;
+  if (!olcumAcik || !onayli) return null;
 
   return (
     <>

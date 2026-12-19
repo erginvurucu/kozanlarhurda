@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 
 export default function GizlilikSayfasi() {
   return (
-    <YasalMetin baslik="Gizlilik Politikası" guncelleme="2026-09-11">
+    <YasalMetin baslik="Gizlilik Politikası" guncelleme="2026-12-19">
       <Bolum baslik="Hangi bilgileri topluyoruz?">
         <p>
           Yalnızca talep formu aracılığıyla bize kendi isteğinizle ilettiğiniz
@@ -40,12 +40,32 @@ export default function GizlilikSayfasi() {
         </p>
       </Bolum>
 
-      <Bolum baslik="Çerezler">
+      <Bolum baslik="Çerezler" id="cerezler">
         <p>
-          Sitemiz çalışması için zorunlu olanlar dışında çerez kullanmaz. Ziyaret
-          istatistiklerini ölçmek için analitik araç kullanılması durumunda, bu
-          araçlar kimliğinizi tespit etmeye yönelik veri toplamayacak şekilde
-          yapılandırılır.
+          Çerezleri iki başlıkta topluyoruz.
+        </p>
+        <p>
+          <strong>Zorunlu çerezler.</strong> Sitenin çalışması için gereklidir;
+          tercihlerinizi (örneğin bu sayfadaki çerez kararınızı) hatırlamak
+          dışında bir iş yapmazlar, kimliğinizi tespit etmeye yönelik veri
+          toplamazlar. Bunlar için onay gerekmez.
+        </p>
+        <p>
+          <strong>Reklam çerezleri.</strong> Google Ads üzerinden verdiğimiz
+          reklamların işe yarayıp yaramadığını ölçmek için kullanılır: reklama
+          tıklayıp bize ulaşan ziyaretçi sayısını görürüz. Bu çerezler{" "}
+          <strong>yalnızca siz açıkça onay verirseniz</strong> yerleştirilir.
+          Onay vermezseniz hiçbir Google kaynağı sayfaya yüklenmez.
+        </p>
+        <p>
+          Kararınızı dilediğiniz zaman değiştirebilirsiniz: sayfanın en altındaki{" "}
+          <strong>Çerez Tercihleri</strong> bağlantısına tıklamanız yeterli.
+          Onayınızı geri çektiğinizde daha önce bırakılmış reklam çerezleri
+          tarayıcınızdan silinir.
+        </p>
+        <p>
+          Reklam çerezlerini onaylamamanız sitenin hiçbir özelliğini
+          kısıtlamaz; form, telefon ve WhatsApp aynı şekilde çalışır.
         </p>
       </Bolum>
 

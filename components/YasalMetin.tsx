@@ -30,12 +30,15 @@ export function YasalMetin({
 export function Bolum({
   baslik,
   children,
+  id,
 }: {
   baslik: string;
   children: React.ReactNode;
+  /** Dogrudan baglanti verilebilmesi icin capa (ornek: /gizlilik#cerezler). */
+  id?: string;
 }) {
   return (
-    <section>
+    <section id={id} className={id ? "scroll-mt-24" : undefined}>
       <h2 className="text-xl font-bold text-lacivert-900">{baslik}</h2>
       <div className="mt-3 space-y-3">{children}</div>
     </section>

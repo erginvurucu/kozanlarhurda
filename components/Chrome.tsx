@@ -3,6 +3,7 @@ import { site, telLink, mailLink } from "@/lib/site";
 import { PhoneIcon } from "./Cta";
 import { MobilMenu } from "./MobilMenu";
 import { yakayaGore, sehreGore } from "@/data/ilceler";
+import { CerezTercihleriBaglantisi } from "./CerezBildirimi";
 
 /**
  * Marka kilitlemesi — logonun yapısını yazıyla kurar:
@@ -194,6 +195,7 @@ export function Footer() {
             >
               Tüm Bölgeler
             </Link>
+            <CerezTercihleriBaglantisi className="text-left hover:text-fistik-400 transition-colors" />
           </nav>
         </div>
       </div>
