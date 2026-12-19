@@ -33,7 +33,11 @@ Sonra bakarız; başlangıçta hayır.
 
 ## 2. Reklam verilecek yerler
 
-### Kampanya A — İstanbul, talebi kanıtlı ama organikte görünmez olduğumuz ilçeler
+> **Hizmet alanı: Avrupa yakası + Trakya.** Anadolu yakası hedeflemeye dahil
+> edilmiyor. Kartal, Üsküdar, Maltepe, Sancaktepe, Şile ve bunların mahalleleri
+> reklam listesinden çıkarıldı.
+
+### Kampanya A — İstanbul Avrupa, talebi kanıtlı ama organikte görünmez olduğumuz ilçeler
 
 Bu sorgularda Google bizi zaten ilgili buluyor (gösterim alıyoruz) ama
 sıralama 50'nin altında; organik düzelme aylar alır. Reklamın tam yeri burası.
@@ -41,7 +45,6 @@ sıralama 50'nin altında; organik düzelme aylar alır. Reklamın tam yeri bura
 | Anahtar kelime | Gösterim | Organik konum |
 |---|---|---|
 | arnavutköy hurdacı | 93 | 81,5 |
-| kartal hurdacı | 63 | 76,0 |
 | beylikdüzü hurdacı | 36 | 89,6 |
 | kıraç hurdacı | 35 | 67,0 |
 | büyükçekmece hurdacı | 24 | 97,8 |
@@ -64,7 +67,6 @@ Hedefin kurumsal tarafa kayması tam olarak burayla örtüşüyor.
 |---|---|---|
 | çerkezköy hurdacı | 34 | 89,0 |
 | çorlu hurdacı | 9 | 69,9 |
-| dudullu organize sanayi hurdacı | 6 | 47,8 |
 | ikitelli organize sanayi hurdacı | 5 | 73,0 |
 | kapaklı hurdacı | 5 | 51,6 |
 | des sanayi sitesi hurdacı | 4 | 64,8 |
@@ -202,3 +204,59 @@ Ana sayfaya gönderme. Her reklam grubu kendi ilçe sayfasına gitsin:
 
 Mobilde ekran altındaki sabit "Hemen Ara / WhatsApp" çubuğu bu sayfalarda
 zaten var — reklamdan gelen trafiğin dönüşmesi için en kritik unsur bu.
+
+---
+
+## 8. "Sadece arama geldiğinde ödeyelim" — gerçek durum
+
+**Google Ads çağrı başına ücret almaz. Her zaman tıklama başına ücret alır.**
+Google'da arama başına ödeme diye bir fatura modeli yok.
+
+Buna en yakın şey **Çağrı kampanyası**: reklam sadece telefon numarası ve
+kısa bir metinden oluşur, siteye yönlendirmez. Kullanıcı numaraya dokunduğunda
+telefon açılır ve ücret o dokunuş için alınır. Yani pratikte yalnızca arama
+başlatanlar için ödeme yapılır — siteyi gezip fiyat bakan, araştıran kimseye
+para ödenmez. İstediğin şeye en yakın kurulum bu.
+
+### Türkiye'ye özel kısıt (doğrulandı)
+
+Google'ın "yönlendirme numarası" (Google forwarding number) hizmeti
+**30 ülkede var ve Türkiye bunların arasında değil.** Bunun sonucu:
+
+| Ölçülebilen | Ölçülemeyen |
+|---|---|
+| Çağrı tıklaması sayısı | Aramanın bağlanıp bağlanmadığı |
+| Tıklama başına maliyet | Konuşma süresi |
+| Hangi anahtar kelimeden geldiği | Arayanın numarası |
+
+Yani Google'a "sadece 60 saniyeden uzun aramaları dönüşüm say" diyemiyoruz.
+Biri dokunup hemen kapatırsa da ücret ödenir.
+
+**Çözüm manuel ama yeterli:** Ads panelindeki çağrı tıklaması sayısını
+telefonun arama kaydıyla karşılaştırırız. Küçük bir işletmede bu fazlasıyla
+çalışır, ve gerçek arama başına maliyeti net gösterir.
+
+### Maliyet tavanı nasıl konur
+
+Harcamayı arama sayısına bağlamanın yolu **Hedef EBM** (hedef edinme başına
+maliyet): Google'a "bir dönüşüm için en fazla şu kadar ödeyeceğim" dersin,
+üstüne çıkacak açık artırmalara girmez. Bunun çalışması için önce veri
+birikmesi gerekir — ilk 2–3 hafta sabit günlük bütçeyle dönersin, sonra
+gerçek arama başına maliyeti görüp tavanı koyarsın.
+
+### Hangisiyle başlamalı
+
+| | Çağrı kampanyası | Arama kampanyası (siteye) |
+|---|---|---|
+| Ödeme | Sadece arama dokunuşu | Her tıklama |
+| Boşa harcama | Düşük | Yüksek |
+| Ölçüm | Zayıf (süre yok) | Tam — arama, WhatsApp, form |
+| WhatsApp talebi | **Gelmez** | Gelir |
+
+Bu sektörde WhatsApp ciddi bir kanal; çağrı kampanyası onu tamamen kaçırır.
+Buna karşılık istediğin maliyet kontrolünü en iyi o verir.
+
+**Önerim:** Çağrı kampanyasıyla başla. Riski en düşük, sorduğun şeye en yakın
+ve reklamın bu işte çalışıp çalışmadığını en ucuza öğretir. Arama başına
+maliyeti gördükten sonra, sayı makulse siteye yönlendiren ikinci kampanyayı
+açar, WhatsApp ve form taleplerini de toplarız.
