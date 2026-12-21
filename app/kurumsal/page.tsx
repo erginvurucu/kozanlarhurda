@@ -7,9 +7,9 @@ import { StickyCallBar, PhoneIcon, OnayIkon } from "@/components/Cta";
 import { faqSchema, jsonLd } from "@/lib/schema";
 
 export const metadata: Metadata = {
-  title: "Kurumsal Hurda Alımı — Fabrika, OSB ve Tesis Hurdası",
+  title: "Kurumsal Hurda Alımı — Fabrika ve OSB",
   description:
-    "Sanayi tesisleri için tonajlı hurda alımı: irsaliyeli süreç, kantar fişi, periyodik anlaşma ve söküm. İstanbul sanayi bölgeleri ile Tekirdağ ve Kırklareli OSB'lerinde yerinde alım.",
+    "Sanayi tesisleri için tonajlı hurda alımı: irsaliyeli süreç, kantar fişi, periyodik anlaşma ve söküm. İstanbul ve Trakya OSB'lerinde yerinde alım.",
   alternates: { canonical: "/kurumsal" },
 };
 

@@ -5,7 +5,7 @@ import { CtaBlok, StickyCallBar } from "@/components/Cta";
 
 const istanbulAdet = yakayaGore("avrupa").length + yakayaGore("anadolu").length;
 export const metadata: Metadata = {
-  title: `Hizmet Verdiğimiz Bölgeler — İstanbul ve Trakya`,
+  title: `Hizmet Bölgeleri — İstanbul ve Trakya`,
   description: `İstanbul'un ${istanbulAdet} ilçesi ile Tekirdağ ve Kırklareli organize sanayi bölgelerinde yerinde hurda alımı. Bölgenizi seçin, o bölgede nasıl çalıştığımızı görün.`,
   alternates: { canonical: "/bolgeler" },
 };

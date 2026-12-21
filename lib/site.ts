@@ -35,7 +35,7 @@ export const site = {
   slogan: "Hurda ve Metal Alım Hizmetleri",
 
   description:
-    "İstanbul ve Trakya genelinde yerinde hurda alımı. Bakır, alüminyum, demir ve sanayi hurdası; organize sanayi bölgelerinde tonajlı alım, irsaliyeli süreç ve periyodik anlaşma.",
+    "İstanbul ve Trakya'da yerinde hurda alımı. Bakır, alüminyum, demir ve sanayi hurdası; OSB'lerde tonajlı alım, irsaliyeli süreç ve periyodik anlaşma.",
   locale: "tr_TR",
 
   sozler: [

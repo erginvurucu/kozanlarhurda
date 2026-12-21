@@ -21,6 +21,9 @@ export type Bolum = { baslik: string; bloklar: Blok[] };
 export type Yazi = {
   slug: string;
   baslik: string;
+  /** Arama sonucu icin kisa baslik. Yazinin kendi basligi 60 karakteri
+      asiyorsa Google kesiyor; bu alan doldurulursa <title> bunu kullanir. */
+  seoBaslik?: string;
   /** Arama sonucunda gorunen aciklama. */
   ozet: string;
   kategori: "Sanayi" | "Rehber" | "Fiyat";
@@ -36,6 +39,7 @@ export const yazilar: Yazi[] = [
   {
     slug: "fabrika-hurdasi-nasil-satilir",
     baslik: "Fabrika hurdası nasıl satılır? Sanayi tesisleri için adım adım rehber",
+    seoBaslik: "Fabrika Hurdası Nasıl Satılır?",
     ozet:
       "Üretim tesisinde biriken hurdayı satmanın doğru sırası: ayrıştırma, tartım, evrak ve ödeme. Satın alma ve idari işler birimleri için pratik rehber.",
     kategori: "Sanayi",
@@ -136,6 +140,7 @@ export const yazilar: Yazi[] = [
   {
     slug: "irsaliyeli-hurda-alimi",
     baslik: "İrsaliyeli hurda alımı: şirketler hurdayı nasıl satar?",
+    seoBaslik: "İrsaliyeli Hurda Alımı",
     ozet:
       "Kurumsal hurda satışında evrak akışı nasıl işler? Sevk irsaliyesi, kantar fişi ve fatura zinciri; satın alma birimlerinin en çok sorduğu konu.",
     kategori: "Sanayi",
@@ -216,6 +221,7 @@ export const yazilar: Yazi[] = [
   {
     slug: "osb-hurda-tasfiyesi-trakya",
     baslik: "OSB'lerde hurda tasfiyesi: Çerkezköy, Çorlu, Ergene ve Lüleburgaz",
+    seoBaslik: "OSB'lerde Hurda Tasfiyesi — Trakya",
     ozet:
       "Trakya organize sanayi bölgelerinde hurda alımı nasıl yürür? Saha erişimi, tonaj, evrak ve periyodik alım düzeni üzerine pratik bilgiler.",
     kategori: "Sanayi",
@@ -291,6 +297,7 @@ export const yazilar: Yazi[] = [
   {
     slug: "yil-sonu-hurda-tasfiyesi",
     baslik: "Yıl sonu hurda tasfiyesi: aralık ayında neden herkes hurda satar?",
+    seoBaslik: "Yıl Sonu Hurda Tasfiyesi",
     ozet:
       "Aralık ve ocak, hurda piyasasının en hareketli dönemi. Sebepleri, bu dönemde fiyatların nasıl davrandığı ve erken planlamanın neden işe yaradığı.",
     kategori: "Rehber",

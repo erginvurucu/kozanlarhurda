@@ -28,7 +28,15 @@ export async function generateMetadata({
   const mahalle = mahalleBul(iSlug, mSlug);
   if (!ilce || !mahalle) return {};
 
-  const baslik = `${mahalle.ad} Hurdacı (${ilce.ad}) — Yerinde Hurda Alımı`;
+  /* Google <title> etiketini ~60 karakterde kesiyor. Marka eki 17 karakter
+     yediginden uzun mahalle adlarinda tam sablon sigmiyor; sigan en zengin
+     secenek kullaniliyor. Sablon atlanip tam dize veriliyor (absolute). */
+  const adaylar = [
+    `${mahalle.ad} Hurdacı — ${ilce.ad} Hurda Alımı | ${site.name}`,
+    `${mahalle.ad} Hurdacı — ${ilce.ad} | ${site.name}`,
+    `${mahalle.ad} Hurdacı — ${ilce.ad} Hurda Alımı`,
+  ];
+  const baslik = adaylar.find((a) => a.length <= 60) ?? adaylar[adaylar.length - 1];
 
   /* Telefon + somut vaat; ~155 karakterlik alanin tamami kullaniliyor.
      Onceki metin 95 karakterde kaliyor ve alanin yarisini bos birakiyordu. */
@@ -38,11 +46,11 @@ export async function generateMetadata({
   const aciklama = uzun.length <= 160 ? uzun : kisa;
 
   return {
-    title: baslik,
+    title: { absolute: baslik },
     description: aciklama,
     alternates: { canonical: `/${ilce.slug}/${mahalle.slug}` },
     openGraph: {
-      title: `${baslik} | ${site.name}`,
+      title: baslik,
       description: aciklama,
       url: `${site.url}/${ilce.slug}/${mahalle.slug}`,
     },

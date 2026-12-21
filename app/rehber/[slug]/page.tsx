@@ -22,7 +22,7 @@ export async function generateMetadata({
   if (!y) return {};
 
   return {
-    title: y.baslik,
+    title: y.seoBaslik ?? y.baslik,
     description: y.ozet,
     alternates: { canonical: `/rehber/${y.slug}` },
     openGraph: {

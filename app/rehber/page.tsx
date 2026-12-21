@@ -4,7 +4,7 @@ import { yazilar, okumaSuresi } from "@/data/rehber";
 import { CtaBlok, StickyCallBar } from "@/components/Cta";
 
 export const metadata: Metadata = {
-  title: "Hurda Rehberi — Sanayi ve Ev Hurdası Hakkında Bilmeniz Gerekenler",
+  title: "Hurda Rehberi — Sanayi ve Ev Hurdası",
   description:
     "Fabrika hurdası nasıl satılır, irsaliye nasıl işler, hurdacıya ne verilir? Sanayi tesisleri ve ev kullanıcıları için pratik rehber yazıları.",
   alternates: { canonical: "/rehber" },
